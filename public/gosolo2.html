@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoSolo - Traveller Profile</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f3f2ef;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .box1 {
+            width: 100%;
+            max-width: 680px;
+            padding: 32px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            margin: 20px;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .logo a {
+            color: #0a66c2;
+            font-size: 32px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        h1 {
+            color: #000;
+            font-size: 28px;
+            margin-bottom: 24px;
+        }
+        .container1 {
+            color: #333;
+            text-align: left;
+        }
+        label {
+            display: block;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        input[type="text"], input[type="url"], textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 5px 0;
+            border: 1px solid #dce6f1;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #0a66c2;
+            box-shadow: 0 0 0 2px rgba(10,102,194,0.2);
+        }
+        textarea {
+            resize: vertical;
+        }
+        button {
+            width: 100%;
+            max-width: 200px;
+            padding: 12px;
+            background-color: #0a66c2;
+            color: white;
+            border: none;
+            border-radius: 24px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #004182;
+        }
+        hr {
+            border: 0;
+            height: 1px;
+            background: #2c3e50;
+            margin: 10px 0;
+        }
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #0a66c2;
+            margin-bottom: 20px;
+            background-color: #f3f2ef;
+        }
+    </style>
+</head>
+<body>
+    <div class="box1">
+        <div class="logo">
+            <a href="gosolo_homepage.html">GoSolo</a>
+        </div>
+        <h1>Complete Your Profile</h1>
+        
+        <!-- Profile Picture Upload -->
+        <input type="file" id="profileImage" accept="image/*" onchange="previewImage(event)">
+        <br>
+        <img id="preview" class="profile-pic" src="" alt="Profile Preview" style="display:none;">
+        <br>
+
+        <form name="regForm" action="gosolo_trips.html" onsubmit="return validate()">
+            <div class="container1">
+                <label>Preferred Travel Style</label>
+                <textarea name="objective" rows="1" placeholder="Solo / Group / Luxury / Budget / Adventure / Cultural / Offbeat"></textarea>
+                <hr>
+
+                <label>Your Interest</label>
+                <input type="text" name="int" placeholder="e.g., Beaches, Mountains, City Tours, Road Trips.">
+                <hr>
+
+                <label>Dream Destinations</label>
+                <input type="text" name="training" placeholder="e.g., Ladakh, Bali, Iceland">
+                <hr>
+
+                <label>Recent Trips You've Taken</label>
+                <input type="text" name="exp" placeholder="e.g., 5-day trip to Spiti Valley">
+                <hr>
+
+                <label>Trip Frequency</label>
+                <textarea name="tripfrq" rows="1" placeholder="How often do you travel? (Monthly, Quarterly, Occasionally)"></textarea>
+                <hr>
+
+                <label for="level">Travel Budget Range:</label>
+                <select id="level" name="level">
+                    <option value="">Select Option</option>
+                    <option value="Beginner">₹10k - ₹20k</option>
+                    <option value="Intermediate">₹20k - ₹50k</option>
+                    <option value="Advanced">₹50k - ₹200k</option>
+                    <option value="Advanced">₹200k & above</option>
+                </select>
+                <hr>
+
+                <label>Instagram / YouTube / Travel Blog Link</label>
+                <input type="url" name="worklink" placeholder="Showcase your travel vibes">
+                <hr>
+            </div>
+            <button type="submit">Complete Registration</button>
+        </form>
+    </div>
+
+    <script>
+        function validate() {
+            var form = document.regForm;
+            if (form.objective.value.trim() === "") {
+                alert("Please enter your objective.");
+                return false;
+            }
+            if (form.int.value.trim() === "") {
+                alert("Please enter your interest.");
+                return false;
+            }
+            if (form.training.value.trim() === "") {
+                alert("Please enter your formal training details.");
+                return false;
+            }
+            if (form.exp.value.trim() === "") {
+                alert("Please enter your experience. If none, enter 'No'.");
+                return false;
+            }
+            if (form.tripfrq.value.trim() === "") {
+                alert("Please enter your trip frequency. If none, enter 'No'.");
+                return false;
+            }
+            if (form.level.value === "") {
+                alert("Please select your level.");
+                return false;
+            }
+            if (form.worklink.value.trim() === "") {
+                alert("Please enter your Social Media Handle link.");
+                return false;
+            }
+            alert("Registration Successful! Redirecting to Trip Listings...");
+            return true;
+        }
+
+        function previewImage(event) {
+            const output = document.getElementById('preview');
+            output.src = URL.createObjectURL(event.target.files[0]);
+            output.style.display = "block";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentIn - Trip Listings</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f3f2ef;
+        }
+        .navbar {
+            background-color: white;
+            padding: 15px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar-brand {
+            color: #0a66c2;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: #0a66c2;
+            background-color: #f3f2ef;
+        }
+        .container {
+            width: 80%;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        h2 {
+            text-align: center;
+            color: #000;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+        .search-bar {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        input[type="text"] {
+            width: 60%;
+            padding: 15px;
+            border-radius: 30px;
+            border: 1px solid #dce6f1;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #0a66c2;
+            box-shadow: 0 0 0 2px rgba(10,102,194,0.2);
+        }
+        .btn {
+            padding: 15px 30px;
+            background-color: #0a66c2;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #004182;
+            transform: translateY(-2px);
+        }
+        .trip-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .trip-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #dce6f1;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            height: 320px;
+        }
+        .trip-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border-color: #0a66c2;
+        }
+        .trip-image {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            background-color: #f3f2ef;
+        }
+        .trip-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex: 1;
+        }
+        .trip-info {
+            flex: 1;
+        }
+        .trip-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 8px;
+        }
+        .trip-location {
+            color: #0a66c2;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .trip-pay {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        .book-btn {
+            padding: 10px 20px;
+            background-color: #0a66c2;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            margin-left: 20px;
+        }
+        .book-btn:hover {
+            background-color: #004182;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="gosolo_homepage.html" class="navbar-brand">GoSolo</a>
+        <div class="nav-links">
+            <a href="gosolo_homepage.html">Home</a>
+            <a href="gosolo2.html">Profile</a>
+        </div>
+    </div>
+    <div class="container">
+        <h2>Travel Options Listings</h2>
+        <div class="search-bar">
+            <input type="text" id="search" placeholder="Search trips (e.g., Dubai, Paris, Italy)">
+            <button class="btn" onclick="filterJobs()">Search</button>
+        </div>
+        <ul class="trip-list" id="trip-list"></ul>
+    </div>
+
+    <script>
+        // Fetch and display trips from API
+        function loadTrips() {
+            fetch('/api/trips')
+                .then(res => res.json())
+                .then(data => {
+                    const tripList = document.getElementById('trip-list');
+                    data.forEach(trip => {
+                        const tripDiv = document.createElement('li');
+                        tripDiv.classList.add('trip-item');
+                        tripDiv.innerHTML = `
+                            <img src="${trip.imageUrl || '/images/default.png'}" alt="${trip.title}" class="trip-image" onerror="this.src='/images/default.png'">
+                            <div class="trip-content">
+                                <div class="trip-info">
+                                    <div class="trip-title">${trip.title}</div>
+                                    <div class="trip-location">Location: ${trip.location}</div>
+                                    <div class="trip-pay">Rent: ${trip.pay}</div>
+                                </div>
+                                <button class="book-btn" onclick="bookNow('${trip.title}', '${trip.location}', '${trip.pay}')">Book Now</button>
+                            </div>
+                        `;
+                        tripList.appendChild(tripDiv);
+                    });
+                });
+        }
+
+        // Filter trips based on search input
+        function filterJobs() {
+            const searchInput = document.getElementById("search").value.toLowerCase();
+            const trips = document.querySelectorAll(".trip-item");
+            trips.forEach(trip => {
+                if (trip.innerText.toLowerCase().includes(searchInput)) {
+                    trip.style.display = "flex";
+                } else {
+                    trip.style.display = "none";
+                }
+            });
+        }
+
+        // Redirect to application form with trip details
+        function bookNow(tripTitle, location, pay) {
+            window.location.href = `book.html?tripTitle=${encodeURIComponent(tripTitle)}&location=${encodeURIComponent(location)}&pay=${encodeURIComponent(pay)}`;
+        }
+
+        // Call loadTrips to fetch and display trip listings when page loads
+        window.onload = loadTrips;
+    </script>
+</body>
+</html>

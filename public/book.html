@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoSolo - Trip Planning Application</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f3f2ef;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 580px;
+            padding: 32px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin: 20px;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .logo a {
+            color: #0a66c2;
+            font-size: 32px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        h1 {
+            color: #000;
+            font-size: 28px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        .trip-details {
+            background: #f3f2ef;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #dce6f1;
+            margin-bottom: 24px;
+            color: #333;
+        }
+        .trip-details p {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+        .trip-details strong {
+            color: #0a66c2;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce6f1;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #0a66c2;
+            box-shadow: 0 0 0 2px rgba(10,102,194,0.2);
+        }
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #0a66c2;
+            color: white;
+            border: none;
+            border-radius: 24px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #004182;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Application Form</h1>
+        <div class="trip-details">
+            <p><strong>Booking for:</strong> <span id="trip-title"></span></p>
+            <p><strong>Location:</strong> <span id="trip-location"></span></p>
+            <p><strong>Rent:</strong> <span id="trip-pay"></span></p>
+        </div>
+        
+        <form name="bookForm" onsubmit="return validateApplication(event)">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="message">What inspired you to choose this destination?</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+
+            <input type="submit" value="Confirm My Booking">
+        </form>
+    </div>
+
+    <script>
+        // Get trip details from URL parameters and populate the form
+        const params = new URLSearchParams(window.location.search);
+        document.getElementById("trip-title").textContent = params.get("tripTitle");
+        document.getElementById("trip-location").textContent = params.get("location");
+        document.getElementById("trip-pay").textContent = params.get("pay");
+
+        // Submit application form
+        function validateApplication(event) {
+            event.preventDefault();
+            const name = document.bookForm.name.value.trim();
+            const email = document.bookForm.email.value.trim();
+            const message = document.bookForm.message.value.trim();
+
+            if (!name || !email || !message) {
+                alert("Please fill in all the fields before submitting.");
+                return false;
+            }
+
+            fetch('/api/book', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, message })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message);
+                window.location.href = "/trips";
+            });
+        }
+    </script>
+</body>
+</html>

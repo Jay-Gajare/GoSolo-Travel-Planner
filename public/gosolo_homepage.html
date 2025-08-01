@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoSolo - Trip Planning Website</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f3f2ef;
+            color: #000000;
+        }
+        .navbar {
+            background-color: white;
+            padding: 15px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar-brand {
+            color: #0a66c2;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-links a {
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: #0a66c2;
+            background-color: #f3f2ef;
+        }
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 10%;
+            background: white;
+            margin-bottom: 30px;
+        }
+        .hero-text {
+            width: 50%;
+            padding: 20px;
+        }
+        .hero-text h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #2977c9;
+            line-height: 1.2;
+        }
+        .hero-text p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        .search-bar {
+            margin-top: 20px;
+        }
+        input[type="text"] {
+            width: 70%;
+            padding: 15px;
+            border-radius: 30px;
+            border: 1px solid #dce6f1;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #0a66c2;
+            box-shadow: 0 0 0 2px rgba(10,102,194,0.2);
+        }
+        .btn {
+            padding: 15px 30px;
+            background-color: #0a66c2;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #004182;
+            transform: translateY(-2px);
+        }
+        .featured-section, .registration-section, .trending-section, .testimonial-section {
+            text-align: center;
+            padding: 30px;
+        }
+        .register-btn {
+            background-color: #e94560;
+            padding: 15px 30px;
+            font-size: 18px;
+            text-decoration: none;
+            color: white;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        .register-btn:hover {
+            background-color: #f05970;
+        }
+        .trending-section ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .trending-section li {
+            display: inline-block;
+            background-color: #7fafea;
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin: 10px;
+        }
+        .testimonial {
+            background-color: #7fafea;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            width: 60%;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="#" class="navbar-brand">GoSolo</a>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="gosolo_trips.html">Trips</a>
+            
+            <a href="gosolo2.html">Profile</a>
+        </div>
+    </div>
+    <div class="hero-section">
+        <div class="hero-text">
+            <h1>Discover & Customize Your Next Escape</h1>
+            <p>Travel Beyond the Ordinary, Discover the Extraordinary.</p>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for trip (e.g., Dubai, Paris, Italy)">
+                <button class="btn">Search</button>
+            </div>
+        </div>
+    </div>
+    <div class="trending-section">
+        <h2>Trending Places to Visit</h2>
+        <ul>
+            <li>Burj Khalifa</li>
+            <li>Taj Mahal</li>
+            <li>Eiffel Tower</li>
+            <li>Bali</li>
+            <li>Switzerland</li>
+        </ul>
+    </div>
+    <div class="featured-section">
+        <h2>Checkout our Packages</h2>
+        <p>Explore our travel packages and find your perfect getaway!!</p>
+    </div>
+    <div class="testimonial-section">
+        <h2>What People Say</h2>
+        <div class="testimonial">
+            <p>"Planning my trip was so easy — everything was perfectly organized!" - Jay</p>
+        </div>
+        <div class="testimonial">
+            <p>"I discovered places I'd never find on a regular travel site. Totally worth it!" - Sanskar</p>
+        </div>
+    </div>
+    <div class="registration-section">
+        <h2>Start Planning Your Trip Today</h2>
+        <p>Register Now, Your Next Trip Awaits!</p>
+        <a href="gosolo1.html" class="register-btn">Register Now</a>
+    </div>
+</body>
+</html>

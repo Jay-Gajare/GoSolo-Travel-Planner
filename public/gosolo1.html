@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoSolo - Registration</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f3f2ef;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 480px;
+            padding: 32px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .logo a {
+            color: #0a66c2;
+            font-size: 32px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        h2 {
+            color: #000;
+            font-size: 24px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce6f1;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        input:focus {
+            outline: none;
+            border-color: #0a66c2;
+            box-shadow: 0 0 0 2px rgba(10,102,194,0.2);
+        }
+        .error {
+            color: #d11124;
+            font-size: 14px;
+            margin-top: 4px;
+            display: block;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #0a66c2;
+            color: white;
+            border: none;
+            border-radius: 24px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background-color: #004182;
+        }
+        .login-link {
+            text-align: center;
+            margin-top: 16px;
+            color: #666;
+        }
+        .login-link a {
+            color: #0a66c2;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <a href="gosolo_homepage.html">GoSolo</a>
+        </div>
+        <h2>Create your account</h2>
+        <form name="regForm" action="gosolo2.html" onsubmit="return validate()">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="eml" placeholder="Enter your email address">
+                <span class="error" id="emailError"></span>
+            </div>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="uname" placeholder="Choose a username">
+                <span class="error" id="unameError"></span>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="pwd" placeholder="Create a password">
+                <span class="error" id="pwdError"></span>
+            </div>
+            <div class="form-group">
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" name="cpwd" placeholder="Confirm your password">
+                <span class="error" id="cpwdError"></span>
+            </div>
+            <button type="submit">Continue</button>
+        </form>
+        <div class="login-link">
+            Already have an account? <a href="#">Sign in</a>
+        </div>
+    </div>
+    <script>
+        function validate(){
+            var eml = document.regForm.eml.value;
+            var uname = document.regForm.uname.value;
+            var pwd = document.regForm.pwd.value;
+            var cpwd = document.regForm.cpwd.value;
+            var valid = true;
+
+            
+            document.getElementById("emailError").innerHTML = "";
+            document.getElementById("unameError").innerHTML = "";
+            document.getElementById("pwdError").innerHTML = "";
+            document.getElementById("cpwdError").innerHTML = "";
+
+            
+            if (!eml) {
+                document.getElementById("emailError").innerHTML = "Email is required";
+                valid = false;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(eml)) {
+                document.getElementById("emailError").innerHTML = "Please enter a valid email address";
+                valid = false;
+            }
+
+            
+            if (!uname) {
+                document.getElementById("unameError").innerHTML = "Username is required";
+                valid = false;
+            } else if (uname.length < 3) {
+                document.getElementById("unameError").innerHTML = "Username must be at least 3 characters long";
+                valid = false;
+            }
+
+            
+            if (!pwd) {
+                document.getElementById("pwdError").innerHTML = "Password is required";
+                valid = false;
+            } else if (pwd.length < 8) {
+                document.getElementById("pwdError").innerHTML = "Password must be at least 8 characters long";
+                valid = false;
+            }
+
+            
+            if (pwd !== cpwd) {
+                document.getElementById("cpwdError").innerHTML = "Passwords do not match";
+                valid = false;
+            }
+
+            return valid;
+        }
+    </script>
+</body>
+</html>
